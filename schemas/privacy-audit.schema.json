@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Yvra-AI-Solutions/lgpd-erp-ai-privacy-prompts/schemas/privacy-audit.schema.json",
+  "title": "LGPDStaticSchemaAuditReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["compliant", "findings"],
+  "properties": {
+    "compliant": { "type": "boolean" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "severity", "violation", "deterministic_fix"],
+        "properties": {
+          "field": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "severity": { "type": "string", "enum": ["BLOCKER", "WARN"] },
+          "violation": { "type": "string", "minLength": 5, "maxLength": 400 },
+          "deterministic_fix": { "type": "string", "minLength": 5, "maxLength": 400 }
+        }
+      }
+    }
+  }
+}
